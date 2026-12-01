@@ -194,4 +194,6 @@ function Invoke-WebRequest {
 }
 finally {
     Remove-Item -LiteralPath $testRoot -Recurse -Force
+    # Child pwsh failures are expected above; don't let them become the step's exit code
+    $global:LASTEXITCODE = 0
 }
